@@ -1,6 +1,6 @@
 # vscode 와 도커 연결중 있었던 문제점 정리
 
-## 1. 문제 상황
+## 문제 상황
 
 dev container 확장 설치 및 이용을 시도했으나, 아래와 같은 문제가 발생함
 
@@ -92,7 +92,7 @@ CustomProperties :
 
 </details>
 
-또한 사용된 [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) vscode 확장 프로그램은 추가적인 의존을 가지지 않았음
+또한 사용된 [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) 는 별도의 다른 vscode 확장 프로그램에 대한 의존을 가지지 않았음
 
 해당 확장의 [시연 영상](https://www.youtube.com/watch?v=b1RavPr_878) 에서도 별다른 확장을 전혀 설치하지 않은 채 즉시 실행하는 화면을 보여줌
 
@@ -104,4 +104,45 @@ CustomProperties :
 
 1. vscode가 정상적으로 현재의 docker desktop 과 연결되어있지 않음
 2. vscode 혹은 docker desktop의 설정 파일 문제
-3. 
+3. Dev Containers 확장 자체의 문제
+4. 설치된 프로그램 간 버전 또는 호환성 문제
+
+## 문제 해결
+
+### 1. vscode 와 docker desktop 의 연결성 검증
+
+<details>
+  <summary>도커 빌드 목록 스크린샷</summary>
+
+  <img width="1587" height="856" alt="image" src="https://github.com/user-attachments/assets/229c30f0-d346-489d-8220-ec99b927dcf1" />
+
+  vscode 의 `dev containers : try a dev container sample` 실행 시간과 도커 데스크탑에 기록된 빌드들의 시간이 일치함을 확인함
+
+  이로써 vscode 에서 발생시킨 Docker 작업이 Docker Desktop에 전달되고 있음을 확인함. 다만 컨테이너 생성 및 실행 과정까지 정상적으로 완료되는 것은 아니었음.
+
+</details>
+
+### 2. vscode 혹은 docker desktop의 설정 파일 문제
+
+Docker Desktop의 설정을 확인하던 중 WSL Integration 설정이 비활성화되어 있는 것을 발견함.
+
+Docker Desktop의 설정 화면에서 다음 항목을 확인함.
+
+- Enable integration with my default WSL distro: 비활성화
+
+- Enable integration with additional distros: Ubuntu 비활성화
+
+기존 WSL 설정에서 Ubuntu가 기본 배포판으로 지정되어 있었으므로, 별도로 Ubuntu를 추가할 필요 없이 기본 배포판 통합 옵션을 활성화함.
+
+이후 Dev Containers를 다시 실행한 결과 정상적으로 컨테이너가 생성되고 VS Code와 연결되는 것을 확인함.
+
+<details>
+  <summary>실행화면 스크린샷</summary>
+
+  <img width="1382" height="791" alt="image" src="https://github.com/user-attachments/assets/116b8b06-476a-4635-bcc2-e5f4aa306a73" />
+
+  `dev containers : try a dev container sample` 의 node 를 선택했을때 정상적으로 실행이 되었음을 확인
+
+</details>
+
+최종 원인: Docker Desktop의 기본 WSL 배포판 통합 설정이 비활성화되어 있었음.
