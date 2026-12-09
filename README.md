@@ -79,7 +79,6 @@ CustomProperties :
 | VirtualMachinePlatform         | Enabled        | 활성화됨     |
 | Dev Containers                 | 0.486.0        | 설치됨      |
 | WSL 확장                         | 1.104.7        | 설치됨      |
-| Windows Subsystem for Linux 기능 | Disabled       | 추가 확인 필요 |
 
 </details>
 
